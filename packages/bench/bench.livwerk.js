@@ -3,6 +3,7 @@ import Pier from "./pier.livwerk.js"
 
 export const part = {
   name: "Slatted bench",
+  note: "Five slats on two supports. Swap the supports to change its character.",
   provide: "seating.bench",
   slots: { support: { type: "bench.trestle-400h", note: "400 mm tall, up to 80 mm wide" } },
   params: {
