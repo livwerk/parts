@@ -1,0 +1,13 @@
+{
+  "name": "@livwerk/bench",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "*.livwerk.js",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./bench.livwerk.js",
+    "./pier": "./pier.livwerk.js"
+  }
+}

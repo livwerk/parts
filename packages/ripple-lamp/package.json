@@ -1,0 +1,13 @@
+{
+  "name": "@livwerk/ripple-lamp",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "*.livwerk.js",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./lamp.livwerk.js",
+    "./ball-knob": "./ball-knob.livwerk.js"
+  }
+}

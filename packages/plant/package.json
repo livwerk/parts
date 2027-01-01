@@ -1,0 +1,10 @@
+{
+  "name": "@livwerk/plant",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "*.livwerk.js",
+    "LICENSE"
+  ],
+  "exports": "./plant.livwerk.js"
+}

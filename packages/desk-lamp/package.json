@@ -1,0 +1,12 @@
+{
+  "name": "@livwerk/desk-lamp",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "arm.js",
+    "shade.js",
+    "*.livwerk.js",
+    "LICENSE"
+  ],
+  "exports": "./desk-lamp.livwerk.js"
+}

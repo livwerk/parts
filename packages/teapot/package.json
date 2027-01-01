@@ -1,0 +1,10 @@
+{
+  "name": "@livwerk/teapot",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "*.livwerk.js",
+    "LICENSE"
+  ],
+  "exports": "./teapot.livwerk.js"
+}

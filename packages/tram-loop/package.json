@@ -1,0 +1,10 @@
+{
+  "name": "@livwerk/tram-loop",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "*.livwerk.js",
+    "LICENSE"
+  ],
+  "exports": "./loop.livwerk.js"
+}

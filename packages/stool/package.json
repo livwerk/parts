@@ -1,0 +1,10 @@
+{
+  "name": "@livwerk/stool",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "*.livwerk.js",
+    "LICENSE"
+  ],
+  "exports": "./stool.livwerk.js"
+}

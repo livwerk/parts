@@ -1,0 +1,15 @@
+{
+  "name": "livwerk-parts",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@livwerk/cli": ">=0.12.0",
+    "sharp": "^0.34.0"
+  }
+}

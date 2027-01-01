@@ -1,0 +1,11 @@
+{
+  "name": "@livwerk/gears",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "gear.js",
+    "*.livwerk.js",
+    "LICENSE"
+  ],
+  "exports": "./gears.livwerk.js"
+}

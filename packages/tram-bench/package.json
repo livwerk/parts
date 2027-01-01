@@ -1,0 +1,14 @@
+{
+  "name": "@livwerk/tram-bench",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "*.livwerk.js",
+    "LICENSE"
+  ],
+  "exports": "./tram.livwerk.js",
+  "dependencies": {
+    "@livwerk/bench": "^1.0.0",
+    "@livwerk/tram-loop": "^1.0.0"
+  }
+}

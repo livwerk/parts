@@ -1,0 +1,14 @@
+{
+  "name": "@livwerk/tide-lamp",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "*.livwerk.js",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": "./lamp.livwerk.js",
+    "./moon-dial": "./moon-dial.livwerk.js",
+    "./petal-dial": "./petal-dial.livwerk.js"
+  }
+}
