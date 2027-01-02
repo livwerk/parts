@@ -22,6 +22,8 @@ export default ({ gold, amber, pearl }) => {
     plate('rays', { outline: seq(rays, flame).flat(), depth: 0.0016, round: 0.0003, mat: gold }).shift({ front: 0.0014 }),
     lathe('disc', { profile: [[0, 0], [0.0098, 0], [0.0098, 0.0008], [0.0066, 0.0021], [0, 0.0027]], curve: true, mat: amber }).lay('front').center([0, center, 0.0031]),
     ring('rim', 0.0104, 0.001, gold),
+    ring('halo', 0.0236, 0.0007, gold),
+    ...seq(12, i => ball('star', { radius: 0.0014, mat: pearl }).center([...polar(0.0236, i * 30), 0.0024])),
     plate('spear', { outline: [[0, 0.0785], [0.0038, 0.0868], [0.0012, 0.092], [0, 0.109], [-0.0012, 0.092], [-0.0038, 0.0868]], depth: 0.002, round: 0.0004, mat: gold }).shift({ front: 0.0014 }),
     cyl('bead', { radius: 0.0014, height: 0.0012, round: 0.0005, mat: amber }).lay('front').center([0, 0.0868, 0.0028]),
   ]
