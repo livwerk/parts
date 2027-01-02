@@ -265,6 +265,83 @@
       "cards": [
         {
           "derived": false,
+          "entry": "clock-hands.livwerk.js",
+          "format": 1,
+          "kind": "factory",
+          "name": "clock-hands",
+          "note": "The sun tells the hours, the moon the minutes, a comet the seconds",
+          "package": {
+            "declaredLicense": "MIT",
+            "import": "@livwerk/clock-hands",
+            "name": "@livwerk/clock-hands",
+            "version": "1.0.0"
+          },
+          "paramCount": 5,
+          "params": {
+            "accent": {
+              "default": "#ff5035",
+              "note": "Needle of the second hand",
+              "role": "accent",
+              "type": "color",
+              "value": "#ff5035"
+            },
+            "hour": {
+              "default": 10,
+              "max": 11,
+              "min": 0,
+              "note": "Hour",
+              "step": 1,
+              "type": "int",
+              "value": 10
+            },
+            "metal": {
+              "default": "#ffe5a0",
+              "note": "Metal of all three hands",
+              "role": "metal",
+              "type": "color",
+              "value": "#ffe5a0"
+            },
+            "minute": {
+              "default": 9,
+              "max": 59,
+              "min": 0,
+              "note": "Minute",
+              "step": 1,
+              "type": "int",
+              "value": 9
+            },
+            "second": {
+              "default": 36,
+              "max": 59,
+              "min": 0,
+              "note": "Second",
+              "step": 1,
+              "type": "int",
+              "value": 36
+            }
+          },
+          "part": "clock-hands",
+          "presetCount": 0,
+          "presets": [],
+          "provide": "clock.hands",
+          "slotCount": 0,
+          "title": "Celestial clock hands"
+        }
+      ],
+      "files": {
+        "LICENSE": "MIT License\n\nCopyright (c) 2026-2027 Livwerk contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n",
+        "clock-hands.livwerk.js": "import { group, look } from 'livwerk'\nimport { hands } from './hands.js'\n\nexport { hands }\n\nexport const part = {\n  name: 'Celestial clock hands',\n  note: 'The sun tells the hours, the moon the minutes, a comet the seconds',\n  provide: 'clock.hands',\n  params: {\n    hour: { value: 10, min: 0, max: 11, step: 1, note: 'Hour' },\n    minute: { value: 9, min: 0, max: 59, step: 1, note: 'Minute' },\n    second: { value: 36, min: 0, max: 59, step: 1, note: 'Second' },\n    metal: { value: '#ffe5a0', role: 'metal', note: 'Metal of all three hands' },\n    accent: { value: '#ff5035', role: 'accent', note: 'Needle of the second hand' },\n  },\n}\n\nexport default ({ hour, minute, second, metal, accent }) => {\n  const { hour: sun, minute: moon, second: comet } = hands({\n    gold: look({ color: metal, metal: 1, rough: 0.16 }),\n    amber: look({ color: '#f08a24', metal: 0.3, rough: 0.2, coat: 0.5 }),\n    pearl: look({ color: '#fff2d5', rough: 0.24, coat: 0.3 }),\n    ruby: look({ color: '#840925', metal: 0.46, rough: 0.13, coat: 0.56 }),\n    red: look({ color: accent, rough: 0.28, coat: 0.3 }),\n  }, { hour, minute, second, at: [0, 0.14, 0] })\n  return group('hands', [sun, moon, comet])\n}\n",
+        "comet.js": "import { cosd, cyl, limb, plate, sind, tube } from 'livwerk'\n\nconst orbit = 0.0935\nconst strands = [[-0.0034, 21], [0, 31], [0.0034, 25]]\n\nexport default ({ gold, pearl, red }) => {\n  const star = Array.from({ length: 16 }, (_, i) => {\n    const r = i % 2 ? 0.0021 : i % 4 ? 0.0041 : 0.0062\n    return [r * sind(i * 22.5), orbit + r * cosd(i * 22.5)]\n  })\n  const tail = strands.map(([spread, reach]) => limb('tail', {\n    path: Array.from({ length: 9 }, (_, i) => {\n      const t = i / 8, r = orbit + spread * (0.35 + t), a = reach * t\n      return [r * sind(a), r * cosd(a), 0.0007]\n    }),\n    radius: [0.001, 0.0008, 0.0005, 0.00018], mat: gold,\n  }))\n  return [\n    plate('needle', { outline: [[0.0011, -0.032], [0.0009, 0.02], [0.0003, 0.14], [-0.0003, 0.14], [-0.0009, 0.02], [-0.0011, -0.032]], depth: 0.001, mat: red }).shift({ front: 0.0005 }),\n    ...tail,\n    plate('star', { outline: star, depth: 0.0011, round: 0.0002, mat: gold }).shift({ front: 0.0012 }),\n    cyl('head', { radius: 0.0018, height: 0.0011, round: 0.0005, mat: pearl }).lay('front').center([0, orbit, 0.0021]),\n    tube('ring', { path: Array.from({ length: 32 }, (_, i) => [0.0042 * sind(i * 11.25), -0.0362 + 0.0042 * cosd(i * 11.25), 0.0006]), radius: 0.0009, loop: true, mat: red }),\n  ]\n}\n",
+        "hands.js": "import { ball, cyl, group } from 'livwerk'\nimport sun from './sun.js'\nimport moon from './moon.js'\nimport comet from './comet.js'\n\nexport function hands(looks, { hour, minute, second = 0, at = [0, 0, 0] }) {\n  const hand = (name, parts, turn, level, radius) => {\n    const collet = cyl('collet', { radius, height: 0.0034, round: 0.0006, mat: looks.gold }).lay('front').center([0, 0, 0.0017])\n    return group(name, [collet, ...parts], { spots: { axis: collet.axis } })\n      .pin([at[0], at[1], at[2] + level], { by: [0, 0, 0], lean: { right: turn }, float: true })\n  }\n  const jewel = ball('pivot', { radius: [0.0046, 0.0046, 0.0026], mat: looks.ruby }).center([0, 0, 0.0034])\n  return {\n    hour: hand('Hour', sun(looks), hour * 30 + minute / 2, 0, 0.0086),\n    minute: hand('Minute', moon(looks), minute * 6, 0.005, 0.0074),\n    second: hand('Second', [jewel, ...comet(looks)], second * 6, 0.0084, 0.0062),\n  }\n}\n",
+        "moon.js": "import { cosd, cyl, limb, plate, sind, tube } from 'livwerk'\n\nconst center = 0.0975\nconst arc = (r, up, from, to) => Array.from({ length: 40 }, (_, i) => {\n  const a = from + (to - from) * i / 39\n  return [r * sind(a), center + up + r * cosd(a)]\n})\nconst crescent = (r) => {\n  const hollow = r * 0.8, up = r * 0.36\n  const y = (r * r - hollow * hollow + up * up) / (2 * up), x = Math.sqrt(r * r - y * y)\n  const outer = Math.atan2(x, y) * 180 / Math.PI, inner = Math.atan2(x, y - up) * 180 / Math.PI\n  return [...arc(r, 0, outer, 360 - outer), ...arc(hollow, up, 360 - inner, inner).slice(1, -1)]\n}\n\nexport default ({ gold, pearl, ruby }) => {\n  const leaf = (s, root, long) => limb('leaf', {\n    path: [[0, root, 0.0012], [s * long * 0.2, root + long * 0.32, 0.0012], [s * long * 0.16, root + long * 0.7, 0.0012], [0, root + long, 0.0012]], radius: [0.0008, 0.0013, 0.0011, 0.0005], mat: gold,\n  })\n  const leaves = [1, -1].flatMap(s => [leaf(s, 0.022, 0.034), leaf(s, 0.057, 0.02)])\n  return [\n    ...leaves,\n    plate('stem', { outline: [[0.0016, -0.024], [0.0027, 0], [0.0014, 0.0875], [-0.0014, 0.0875], [-0.0027, 0], [-0.0016, -0.024]], depth: 0.0018, round: 0.0006, mat: gold }).shift({ front: 0.0009 }),\n    plate('crescent', { outline: crescent(0.0122), depth: 0.0014, round: 0.0003, mat: gold }).shift({ front: 0.0009 }),\n    plate('moonlight', { outline: crescent(0.0109).map(([x, y]) => [x * 0.985, y - 0.0001]), depth: 0.0012, round: 0.0004, mat: pearl }).shift({ front: 0.0017 }),\n    plate('star', { outline: [[0, center - 0.0052], [0.0013, center + 0.0005], [0.0056, center + 0.0022], [0.0015, center + 0.004], [0, 0.1385], [-0.0015, center + 0.004], [-0.0056, center + 0.0022], [-0.0013, center + 0.0005]], depth: 0.0014, round: 0.0003, mat: gold }).shift({ front: 0.0011 }),\n    tube('setting', { path: Array.from({ length: 32 }, (_, i) => [0.0042 * sind(i * 11.25), -0.0275 + 0.0042 * cosd(i * 11.25), 0.0012]), radius: 0.001, loop: true, mat: gold }),\n    cyl('stone', { radius: 0.0036, height: 0.002, round: 0.0009, mat: ruby }).lay('front').center([0, -0.0275, 0.0012]),\n  ]\n}\n",
+        "sun.js": "import { ball, cosd, cyl, lathe, limb, plate, sind, tube } from 'livwerk'\n\nconst center = 0.062\nconst polar = (r, deg) => [r * sind(deg), center + r * cosd(deg)]\nconst seq = (n, fn) => Array.from({ length: n }, (_, i) => fn(i))\n\nexport default ({ gold, amber, pearl }) => {\n  const rays = 16\n  const step = 360 / rays\n  const flame = (i) => {\n    const a = i * step, sway = i % 2 * step * 0.3\n    return [polar(0.0112, a - step * 0.42), polar(0.0146, a - step * 0.2 - sway), polar(i % 2 ? 0.0188 : 0.0212, a), polar(0.0146, a + step * 0.24 - sway)]\n  }\n  const ring = (name, r, radius, mat) => tube(name, { path: seq(48, i => [...polar(r, i * 7.5), 0.0024]), radius, loop: true, mat })\n  const stem = [1, -1].map(s => limb('stem', {\n    path: [[0, 0.003, 0.0018], [s * 0.0078, 0.017, 0.0018], [s * 0.006, 0.031, 0.0018], [s * 0.0008, 0.0445, 0.0018]], radius: [0.0015, 0.0019, 0.0017, 0.001], mat: gold,\n  }))\n  return [\n    ...stem,\n    limb('spine', { path: [[0, 0.004, 0.0016], [0, 0.044, 0.0016]], radius: [0.0009, 0.0006], mat: gold }),\n    ball('pearl', { radius: 0.0023, mat: pearl }).center([0, 0.0225, 0.002]),\n    plate('rays', { outline: seq(rays, flame).flat(), depth: 0.0016, round: 0.0003, mat: gold }).shift({ front: 0.0014 }),\n    lathe('disc', { profile: [[0, 0], [0.0098, 0], [0.0098, 0.0008], [0.0066, 0.0021], [0, 0.0027]], curve: true, mat: amber }).lay('front').center([0, center, 0.0031]),\n    ring('rim', 0.0104, 0.001, gold),\n    plate('spear', { outline: [[0, 0.0785], [0.0038, 0.0868], [0.0012, 0.092], [0, 0.109], [-0.0012, 0.092], [-0.0038, 0.0868]], depth: 0.002, round: 0.0004, mat: gold }).shift({ front: 0.0014 }),\n    cyl('bead', { radius: 0.0014, height: 0.0012, round: 0.0005, mat: amber }).lay('front').center([0, 0.0868, 0.0028]),\n  ]\n}\n"
+      },
+      "requires": {}
+    },
+    {
+      "cards": [
+        {
+          "derived": false,
           "entry": "desk-lamp.livwerk.js",
           "format": 1,
           "kind": "factory",
