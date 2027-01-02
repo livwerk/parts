@@ -1,0 +1,10 @@
+{
+  "name": "@livwerk/clock-hands",
+  "version": "1.0.0",
+  "license": "MIT",
+  "files": [
+    "*.js",
+    "LICENSE"
+  ],
+  "exports": "./clock-hands.livwerk.js"
+}
